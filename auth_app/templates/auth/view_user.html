@@ -1,0 +1,96 @@
+{% extends 'layouts/app.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>View User Details</h2>
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-12 text-center">
+                    {% if profile.profile_image %}
+                        <img src="{{ profile.profile_image.url }}" alt="{{ target_user.username }}" class="img-thumbnail" style="max-width: 140px; height: auto;">
+                    {% else %}
+                        <div class="bg-light border rounded d-inline-flex align-items-center justify-content-center" style="width:140px; height:140px;">
+                            <span class="text-muted">No Image</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <h6 class="text-muted">Username</h6>
+                    <p class="lead">{{ target_user.username }}</p>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="text-muted">Email</h6>
+                    <p class="lead">{{ target_user.email|default:'-' }}</p>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <h6 class="text-muted">First Name</h6>
+                    <p class="lead">{{ target_user.first_name|default:'-' }}</p>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="text-muted">Last Name</h6>
+                    <p class="lead">{{ target_user.last_name|default:'-' }}</p>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <h6 class="text-muted">Phone</h6>
+                    <p class="lead">{{ profile.phone|default:'-' }}</p>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="text-muted">Gender</h6>
+                    <p class="lead">{{ profile.gender|default:'-' }}</p>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <h6 class="text-muted">City</h6>
+                    <p class="lead">{{ profile.city|default:'-' }}</p>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="text-muted">State</h6>
+                    <p class="lead">{{ profile.state.name|default:'-' }}</p>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <h6 class="text-muted">Pin Code</h6>
+                    <p class="lead">{{ profile.pin_code|default:'-' }}</p>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="text-muted">Hobbies</h6>
+                    <p class="lead">{{ profile.hobbies|default:'-' }}</p>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <h6 class="text-muted">Address</h6>
+                    <p class="lead">{{ profile.address|default:'-' }}</p>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="card-footer">
+            <div class="d-flex gap-2">
+                <a href="{% url 'user_change_password' target_user.id %}" class="btn btn-primary">Change Password</a>
+                <a href="{% url 'user_edit' target_user.id %}" class="btn btn-warning">Edit User</a>
+                <a href="{% url 'user_delete' target_user.id %}" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this user?')">Delete User</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'layouts/app.html' %}
+
+{% block content %}
+<h3 class="text-danger">Delete Account</h3>
+
+<p>
+    {% if target_user %}
+        Are you sure you want to delete <strong>{{ target_user.username }}</strong>'s account?
+    {% else %}
+        Are you sure you want to delete your account?
+    {% endif %}
+    <br>
+    <strong>This action cannot be undone.</strong>
+</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">
+        Yes, Delete My Account
+    </button>
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+        Cancel
+    </a>
+</form>
+{% endblock %}
