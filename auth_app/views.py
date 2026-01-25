@@ -45,8 +45,38 @@ def login_view(request):
 @auth
 def dashboard_view(request):
     Profile.objects.get_or_create(user=request.user)
-    profiles = Profile.objects.select_related('user', 'state').order_by('-user__date_joined')[:10]
+    profiles = Profile.objects.select_related('user', 'state').order_by('-user__date_joined')[:20]
     return render(request, 'dashboard.html', {'profiles': profiles})
+
+@auth
+def charts_view(request):
+    # Gender-wise count for pie chart
+    from django.db.models import Count
+    gender_data = Profile.objects.values('gender').annotate(count=Count('gender'))
+    gender_labels = [item['gender'] for item in gender_data]
+    gender_counts = [item['count'] for item in gender_data]
+    
+    # City-wise count for bar chart
+    city_data = Profile.objects.values('city').annotate(count=Count('city')).order_by('-count')
+    city_labels = [item['city'] for item in city_data]
+    city_counts = [item['count'] for item in city_data]
+    
+    # State-wise city count for line chart
+    from .models import State
+    state_data = State.objects.annotate(city_count=Count('profile__city', distinct=True))
+    state_labels = [state.name for state in state_data]
+    state_city_counts = [state.city_count for state in state_data]
+    
+    context = {
+        'gender_labels': gender_labels,
+        'gender_counts': gender_counts,
+        'city_labels': city_labels,
+        'city_counts': city_counts,
+        'state_labels': state_labels,
+        'state_city_counts': state_city_counts,
+    }
+    
+    return render(request, 'charts.html', context)
 
 def logout_view(request):
     logout(request)
@@ -72,7 +102,7 @@ def edit_profile(request):
             profile.hobbies = ", ".join(
                 profile_form.cleaned_data.get('hobbies', [])
             )
-            # Preserve existing image when none uploaded
+            
             if profile_form.cleaned_data.get('profile_image'):
                 profile.profile_image = profile_form.cleaned_data.get('profile_image')
             profile.save()

@@ -1,0 +1,163 @@
+{% extends 'layouts/app.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>User Analytics Charts</h2>
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+
+<!-- Charts Section -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Gender Distribution</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="genderChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">City-wise Users</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="cityChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">State-wise City Count</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="stateChart" height="80"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// Gender Pie Chart
+const genderCtx = document.getElementById('genderChart').getContext('2d');
+const genderChart = new Chart(genderCtx, {
+    type: 'pie',
+    data: {
+        labels: {{ gender_labels|safe }},
+        datasets: [{
+            label: 'Number of Users',
+            data: {{ gender_counts|safe }},
+            backgroundColor: [
+                'rgba(54, 162, 235, 0.7)',
+                'rgba(255, 99, 132, 0.7)',
+                'rgba(255, 206, 86, 0.7)',
+                'rgba(75, 192, 192, 0.7)'
+            ],
+            borderColor: [
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 99, 132, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)'
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom',
+            },
+            title: {
+                display: true,
+                text: 'Male vs Female Users'
+            }
+        }
+    }
+});
+
+// City Bar Chart
+const cityCtx = document.getElementById('cityChart').getContext('2d');
+const cityChart = new Chart(cityCtx, {
+    type: 'bar',
+    data: {
+        labels: {{ city_labels|safe }},
+        datasets: [{
+            label: 'Number of Users',
+            data: {{ city_counts|safe }},
+            backgroundColor: 'rgba(75, 192, 192, 0.7)',
+            borderColor: 'rgba(75, 192, 192, 1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                display: false
+            },
+            title: {
+                display: true,
+                text: 'Users by City'
+            }
+        }
+    }
+});
+
+// State Line Chart
+const stateCtx = document.getElementById('stateChart').getContext('2d');
+const stateChart = new Chart(stateCtx, {
+    type: 'line',
+    data: {
+        labels: {{ state_labels|safe }},
+        datasets: [{
+            label: 'Number of Cities',
+            data: {{ state_city_counts|safe }},
+            backgroundColor: 'rgba(255, 159, 64, 0.2)',
+            borderColor: 'rgba(255, 159, 64, 1)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.4
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                display: true
+            },
+            title: {
+                display: true,
+                text: 'Cities per State'
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}
