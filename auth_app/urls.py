@@ -1,5 +1,6 @@
 from django.urls import path 
 from . import views
+from .views import export_users, import_users
 
 
 urlpatterns = [
@@ -15,4 +16,12 @@ urlpatterns = [
     path('users/<int:user_id>/edit/', views.user_edit, name='user_edit'),
     path('users/<int:user_id>/delete/', views.user_delete, name='user_delete'),
     path('users/<int:user_id>/change-password/', views.user_change_password, name='user_change_password'),
+    path('users/export/', export_users, name='export_users'),
+    path('users/import/', import_users, name='import_users'),
+    
+    # Forget Password & Reset Password URLs
+    path('forget-password/', views.forget_password, name='forget_password'),
+    path('validate-forget-password-email/', views.validate_forget_password_email, name='validate_forget_password_email'),
+    path('reset-password/<str:token>/', views.reset_password, name='reset_password'),
+    path('validate-reset-password/', views.validate_reset_password, name='validate_reset_password'),
 ]

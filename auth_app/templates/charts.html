@@ -6,6 +6,34 @@
     <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
 </div>
 
+<!-- Summary Cards -->
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card text-center border-primary">
+            <div class="card-body">
+                <h5 class="card-title text-primary mb-1">Total Users</h5>
+                <p class="display-6 mb-0">{{ total_users }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card text-center border-success">
+            <div class="card-body">
+                <h5 class="card-title text-success mb-1">Male Users</h5>
+                <p class="display-6 mb-0">{{ male_count }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card text-center border-danger">
+            <div class="card-body">
+                <h5 class="card-title text-danger mb-1">Female Users</h5>
+                <p class="display-6 mb-0">{{ female_count }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Charts Section -->
 <div class="row mb-4">
     <div class="col-md-4">
@@ -34,7 +62,7 @@
     <div class="col-md-12">
         <div class="card">
             <div class="card-header bg-warning text-dark">
-                <h5 class="mb-0">State-wise City Count</h5>
+                <h5 class="mb-0">State-wise Users</h5>
             </div>
             <div class="card-body">
                 <canvas id="stateChart" height="80"></canvas>
@@ -128,8 +156,8 @@ const stateChart = new Chart(stateCtx, {
     data: {
         labels: {{ state_labels|safe }},
         datasets: [{
-            label: 'Number of Cities',
-            data: {{ state_city_counts|safe }},
+            label: 'Number of Users',
+            data: {{ state_user_counts|safe }},
             backgroundColor: 'rgba(255, 159, 64, 0.2)',
             borderColor: 'rgba(255, 159, 64, 1)',
             borderWidth: 2,
@@ -153,7 +181,7 @@ const stateChart = new Chart(stateCtx, {
             },
             title: {
                 display: true,
-                text: 'Cities per State'
+                text: 'Users per State'
             }
         }
     }

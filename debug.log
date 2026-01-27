@@ -1,0 +1,128 @@
+INFO 2026-01-27 17:08:01,038 autoreload 24616 15328 Watching for file changes with StatReloader
+WARNING 2026-01-27 17:08:04,438 log 24616 11096 Not Found: /
+INFO 2026-01-27 17:08:27,343 views 24616 20032 Password reset requested for email: shailendra.22bcon1375@jecrcu.edu.in
+INFO 2026-01-27 17:08:27,395 views 24616 20032 User found: alok12
+INFO 2026-01-27 17:08:27,414 views 24616 20032 Token created: d2bce86d-b569-4780-950f-88831e429825
+INFO 2026-01-27 17:08:27,414 views 24616 20032 Reset link: http://127.0.0.1:8000/auth/reset-password/d2bce86d-b569-4780-950f-88831e429825/
+INFO 2026-01-27 17:09:58,449 views 24616 14844 Password reset requested for email: shailendra.22bcon1375@jecrcu.edu.in
+INFO 2026-01-27 17:09:58,460 views 24616 14844 User found: alok12
+INFO 2026-01-27 17:09:58,477 views 24616 14844 Token created: da92d80b-7a14-4bd0-a9fd-b731691f5dac
+INFO 2026-01-27 17:09:58,477 views 24616 14844 Reset link: http://127.0.0.1:8000/auth/reset-password/da92d80b-7a14-4bd0-a9fd-b731691f5dac/
+INFO 2026-01-27 17:10:18,245 views 24616 17952 Reset password attempt with token: da92d80b-7a14-4bd0-a9fd-b731691f5dac
+INFO 2026-01-27 17:10:18,245 views 24616 17952 Looking up token in database
+INFO 2026-01-27 17:10:18,254 views 24616 17952 Token found in database. Valid: True
+INFO 2026-01-27 17:10:18,256 views 24616 17952 User verified: alok12
+INFO 2026-01-27 17:10:47,455 views 24616 17952 Password reset attempt with token: da92d80b-7a14-4bd0-a9fd-b731691f5dac
+INFO 2026-01-27 17:10:47,462 views 24616 17952 Token found in database
+INFO 2026-01-27 17:20:34,165 views 24616 23184 Password reset requested for email: shailendra.22bcon1375@jecrcu.edu.in
+INFO 2026-01-27 17:20:34,208 views 24616 23184 User found: alok12
+INFO 2026-01-27 17:20:34,222 views 24616 23184 Token created: db07003a-560c-4d42-9168-ae857a8b302a
+INFO 2026-01-27 17:20:34,222 views 24616 23184 Reset link: http://127.0.0.1:8000/auth/reset-password/db07003a-560c-4d42-9168-ae857a8b302a/
+INFO 2026-01-27 17:20:59,933 views 24616 24620 Reset password attempt with token: db07003a-560c-4d42-9168-ae857a8b302a
+INFO 2026-01-27 17:20:59,934 views 24616 24620 Looking up token in database
+INFO 2026-01-27 17:20:59,944 views 24616 24620 Token found in database. Valid: True
+INFO 2026-01-27 17:20:59,947 views 24616 24620 User verified: alok12
+INFO 2026-01-27 17:21:33,936 views 24616 1184 Password reset attempt with token: db07003a-560c-4d42-9168-ae857a8b302a
+INFO 2026-01-27 17:21:33,944 views 24616 1184 Token found in database
+INFO 2026-01-27 17:33:02,785 views 24616 11904 Password reset requested for email: shailendra.22bcon1375@jecrcu.edu.in
+INFO 2026-01-27 17:33:02,800 views 24616 11904 User found: alok12
+INFO 2026-01-27 17:33:02,815 views 24616 11904 Token created: ed9a9383-f9ae-42dd-b8c7-ae99eb25da01
+INFO 2026-01-27 17:33:02,820 views 24616 11904 Reset link: http://127.0.0.1:8000/auth/reset-password/ed9a9383-f9ae-42dd-b8c7-ae99eb25da01/
+INFO 2026-01-27 17:33:41,977 views 24616 21204 Reset password attempt with token: ed9a9383-f9ae-42dd-b8c7-ae99eb25da01
+INFO 2026-01-27 17:33:41,977 views 24616 21204 Looking up token in database
+INFO 2026-01-27 17:33:41,991 views 24616 21204 Token found in database. Valid: True
+INFO 2026-01-27 17:33:41,996 views 24616 21204 User verified: alok12
+INFO 2026-01-27 17:34:16,457 views 24616 24144 Reset password attempt with token: ed9a9383-f9ae-42dd-b8c7-ae99eb25da01
+INFO 2026-01-27 17:34:16,457 views 24616 24144 Looking up token in database
+INFO 2026-01-27 17:34:16,476 views 24616 24144 Token found in database. Valid: True
+INFO 2026-01-27 17:34:16,482 views 24616 24144 User verified: alok12
+INFO 2026-01-27 17:34:19,240 views 24616 24144 Reset password attempt with token: ed9a9383-f9ae-42dd-b8c7-ae99eb25da01
+INFO 2026-01-27 17:34:19,240 views 24616 24144 Looking up token in database
+INFO 2026-01-27 17:34:19,246 views 24616 24144 Token found in database. Valid: True
+INFO 2026-01-27 17:34:19,251 views 24616 24144 User verified: alok12
+INFO 2026-01-27 17:35:58,105 views 24616 16804 Password reset requested for email: shailendra.22bcon1375@jecrcu.edu.in
+INFO 2026-01-27 17:35:58,123 views 24616 16804 User found: alok12
+INFO 2026-01-27 17:35:58,136 views 24616 16804 Token created: 326eacb9-4f7e-498f-bc40-9bf77452dced
+INFO 2026-01-27 17:35:58,149 views 24616 16804 Reset link: http://127.0.0.1:8000/auth/reset-password/326eacb9-4f7e-498f-bc40-9bf77452dced/
+INFO 2026-01-27 17:41:58,688 views 24616 18640 Password reset requested for email: shailendra.22bcon1375@jecrcu.edu.in
+INFO 2026-01-27 17:41:58,714 views 24616 18640 User found: alok12
+INFO 2026-01-27 17:41:58,739 views 24616 18640 Token created: 6d060f65-7387-402d-8b50-6e5d64690c9c
+INFO 2026-01-27 17:41:58,744 views 24616 18640 Reset link: http://127.0.0.1:8000/auth/reset-password/6d060f65-7387-402d-8b50-6e5d64690c9c/
+INFO 2026-01-27 17:43:18,912 views 24616 15380 Reset password attempt with token: 6d060f65-7387-402d-8b50-6e5d64690c9c
+INFO 2026-01-27 17:43:18,913 views 24616 15380 Looking up token in database
+INFO 2026-01-27 17:43:18,928 views 24616 15380 Token found in database. Valid: True
+INFO 2026-01-27 17:43:18,934 views 24616 15380 User verified: alok12
+WARNING 2026-01-27 17:47:51,709 log 24616 13292 Not Found: /.well-known/appspecific/com.chrome.devtools.json
+INFO 2026-01-27 17:48:18,014 views 24616 22680 Password reset requested for email: piyush.k@flitpay.in
+WARNING 2026-01-27 17:48:18,030 log 24616 22680 Bad Request: /auth/validate-forget-password-email/
+INFO 2026-01-27 17:51:16,419 views 24616 11844 Password reset requested for email: piyush.k@flitpay.in
+INFO 2026-01-27 17:51:16,431 views 24616 11844 User found: piyush123
+INFO 2026-01-27 17:51:16,431 views 24616 11844 Token created: c9a228b8-b485-445a-a017-4c8ebd07fdea
+INFO 2026-01-27 17:51:16,444 views 24616 11844 Reset link: http://127.0.0.1:8000/auth/reset-password/c9a228b8-b485-445a-a017-4c8ebd07fdea/
+INFO 2026-01-27 18:12:24,700 views 24616 26508 Password reset requested for email: shailendra.22bcon1375@jecrcu.edu.in
+INFO 2026-01-27 18:12:24,754 views 24616 26508 User found: alok12
+INFO 2026-01-27 18:12:24,812 views 24616 26508 Token created: 3395856b-867f-4ba7-a64a-51a148674bba
+INFO 2026-01-27 18:12:24,812 views 24616 26508 Reset link: http://127.0.0.1:8000/auth/reset-password/3395856b-867f-4ba7-a64a-51a148674bba/
+INFO 2026-01-27 18:13:35,951 views 24616 7956 Reset password attempt with token: 3395856b-867f-4ba7-a64a-51a148674bba
+INFO 2026-01-27 18:13:35,952 views 24616 7956 Looking up token in database
+INFO 2026-01-27 18:13:35,968 views 24616 7956 Token found in database. Valid: True
+INFO 2026-01-27 18:13:35,980 views 24616 7956 User verified: alok12
+INFO 2026-01-27 18:13:56,551 views 24616 17036 Reset password attempt with token: 3395856b-867f-a64a-51a148674bba
+INFO 2026-01-27 18:13:56,551 views 24616 17036 Looking up token in database
+WARNING 2026-01-27 18:13:56,566 views 24616 17036 Token not found in database
+INFO 2026-01-27 18:14:23,018 views 24616 19056 Reset password attempt with token: 3395856b-867f-4ba7-a64a-51a148674bba
+INFO 2026-01-27 18:14:23,018 views 24616 19056 Looking up token in database
+INFO 2026-01-27 18:14:23,035 views 24616 19056 Token found in database. Valid: True
+INFO 2026-01-27 18:14:23,039 views 24616 19056 User verified: alok12
+INFO 2026-01-27 18:15:13,236 views 24616 19056 Password reset attempt with token: 3395856b-867f-4ba7-a64a-51a148674bba
+INFO 2026-01-27 18:15:13,262 views 24616 19056 Token found in database
+INFO 2026-01-27 22:33:38,215 autoreload 10424 18732 Watching for file changes with StatReloader
+WARNING 2026-01-27 22:33:44,952 log 10424 24304 Not Found: /
+WARNING 2026-01-27 22:33:45,171 log 10424 24304 Not Found: /favicon.ico
+INFO 2026-01-27 22:48:48,453 autoreload 10424 18732 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 22:48:49,543 autoreload 16108 16564 Watching for file changes with StatReloader
+INFO 2026-01-27 22:48:53,986 autoreload 16108 16564 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 22:48:54,670 autoreload 14552 14996 Watching for file changes with StatReloader
+INFO 2026-01-27 22:48:56,055 autoreload 14552 14996 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 22:48:56,873 autoreload 24036 21804 Watching for file changes with StatReloader
+INFO 2026-01-27 22:53:18,228 autoreload 24036 21804 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 22:53:18,940 autoreload 13532 12820 Watching for file changes with StatReloader
+INFO 2026-01-27 22:54:44,198 autoreload 13532 12820 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 22:54:44,893 autoreload 12836 10644 Watching for file changes with StatReloader
+WARNING 2026-01-27 22:54:57,317 log 12836 18584 Not Found: /
+INFO 2026-01-27 22:56:07,460 autoreload 12836 10644 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 22:56:08,170 autoreload 13920 20620 Watching for file changes with StatReloader
+INFO 2026-01-27 22:56:22,674 autoreload 13920 20620 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 22:56:23,367 autoreload 21124 5128 Watching for file changes with StatReloader
+INFO 2026-01-27 22:56:54,075 autoreload 21124 5128 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 22:56:54,706 autoreload 9132 13120 Watching for file changes with StatReloader
+INFO 2026-01-27 22:57:28,419 autoreload 9132 13120 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 22:57:29,023 autoreload 19096 12508 Watching for file changes with StatReloader
+INFO 2026-01-27 23:06:03,568 autoreload 19096 12508 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 23:06:04,793 autoreload 17260 20668 Watching for file changes with StatReloader
+INFO 2026-01-27 23:06:11,239 autoreload 17260 20668 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 23:06:12,016 autoreload 7772 18620 Watching for file changes with StatReloader
+INFO 2026-01-27 23:09:39,455 autoreload 7772 18620 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 23:09:40,360 autoreload 15012 19732 Watching for file changes with StatReloader
+INFO 2026-01-27 23:09:43,754 autoreload 15012 19732 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 23:09:44,486 autoreload 19468 17084 Watching for file changes with StatReloader
+INFO 2026-01-27 23:12:07,749 autoreload 19468 17084 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 23:12:08,502 autoreload 7012 8420 Watching for file changes with StatReloader
+INFO 2026-01-27 23:12:13,942 autoreload 7012 8420 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 23:12:14,695 autoreload 1164 1904 Watching for file changes with StatReloader
+INFO 2026-01-27 23:15:10,651 autoreload 1164 1904 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 23:15:11,376 autoreload 16588 18348 Watching for file changes with StatReloader
+INFO 2026-01-27 23:15:14,742 autoreload 16588 18348 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 23:15:15,445 autoreload 1784 14488 Watching for file changes with StatReloader
+INFO 2026-01-27 23:17:26,813 autoreload 1784 14488 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 23:17:27,539 autoreload 9268 14996 Watching for file changes with StatReloader
+INFO 2026-01-27 23:17:28,908 autoreload 9268 14996 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 23:17:29,659 autoreload 19988 13204 Watching for file changes with StatReloader
+INFO 2026-01-27 23:20:35,185 autoreload 19988 13204 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 23:20:35,994 autoreload 9968 2376 Watching for file changes with StatReloader
+INFO 2026-01-27 23:20:38,365 autoreload 9968 2376 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 23:20:39,073 autoreload 1636 18972 Watching for file changes with StatReloader
+INFO 2026-01-27 23:20:41,416 autoreload 1636 18972 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 23:20:42,240 autoreload 2760 25296 Watching for file changes with StatReloader
+INFO 2026-01-27 23:20:43,582 autoreload 2760 25296 C:\Users\shailendra kumar\OneDrive\Desktop\django_project\django-auth-project\auth_app\views.py changed, reloading.
+INFO 2026-01-27 23:20:44,338 autoreload 19528 26016 Watching for file changes with StatReloader

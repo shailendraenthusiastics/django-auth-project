@@ -88,8 +88,7 @@ def validate_name(name, field_name="Name"):
 
 
 def validate_address(address):
-    # Address can be very long and can contain multiple lines
-    # Only check for excessive consecutive spaces
+    
     if re.search(r' {3,}', address):
         raise ValidationError("Address should not contain excessive consecutive spaces.")
 
@@ -100,3 +99,22 @@ def validate_pin_code(pin_code):
         raise ValidationError(
             "Enter a valid Indian Pin Code (e.g. 302001 )"
         )
+def validate_row(row, row_num):
+    errors = []
+
+    if not re.fullmatch(r'[A-Za-z ]+', row['first_name']):
+        errors.append(f"Row {row_num}: First name must contain only characters")
+
+    if not re.fullmatch(r'[A-Za-z ]+', row['last_name']):
+        errors.append(f"Row {row_num}: Last name must contain only characters")
+
+    if not re.fullmatch(r'[6-9]\d{9}', row['phone']):
+        errors.append(f"Row {row_num}: Phone must be 10 digits and start with 6/7/8/9")
+
+    if not re.fullmatch(r'^[^\s@]+@[^\s@]+\.[^\s@]+$', row['email']):
+        errors.append(f"Row {row_num}: Email address is invalid")
+
+    if not re.fullmatch(r'^[1-9][0-9]{2}\s?[0-9]{3}$', row['pin_code']):
+        errors.append(f"Row {row_num}: Pin code is invalid")
+
+    return errors

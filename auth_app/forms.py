@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.models import User
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from .models import Profile, State
 import re
 from .validators import validate_name
@@ -16,6 +16,37 @@ HOBBY_CHOICES = [
     ('Music', 'Music'),
     ('Gaming', 'Gaming'),
 ]
+
+
+class CustomAuthenticationForm(AuthenticationForm):
+    """Custom authentication form with specific error messages for username and password"""
+    
+    def clean(self):
+        username = self.cleaned_data.get('username')
+        password = self.cleaned_data.get('password')
+
+        if username and password:
+            # Check if username exists
+            if not User.objects.filter(username=username).exists():
+                self.add_error('username', 'Username does not exist. Please check and try again.')
+                return self.cleaned_data
+            
+            # If username exists, validate password using Django's authenticate
+            from django.contrib.auth import authenticate
+            self.user_cache = authenticate(
+                self.request, username=username, password=password
+            )
+            
+            if self.user_cache is None:
+                # Username exists but password is wrong
+                self.add_error('password', 'Incorrect password. Please try again.')
+                return self.cleaned_data
+            
+            # Check if user is active
+            elif not self.user_cache.is_active:
+                self.add_error(None, 'This account is disabled.')
+        
+        return self.cleaned_data
 
 
 
@@ -375,3 +406,63 @@ class ProfileUpdateForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.fields['state'].queryset = State.objects.all()
 
+
+class ForgetPasswordForm(forms.Form):
+    """Form for requesting password reset via email"""
+    email = forms.EmailField(
+        required=True,
+        widget=forms.EmailInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Enter your registered email',
+            'id': 'forgetPasswordEmail'
+        })
+    )
+
+    def clean_email(self):
+        email = self.cleaned_data.get('email')
+        if not User.objects.filter(email=email).exists():
+            raise forms.ValidationError('No account found with this email address.')
+        return email
+
+
+class ResetPasswordForm(forms.Form):
+    """Form for resetting password with new password"""
+    new_password = forms.CharField(
+        required=True,
+        widget=forms.PasswordInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Enter new password',
+            'id': 'newPassword'
+        })
+    )
+    confirm_password = forms.CharField(
+        required=True,
+        widget=forms.PasswordInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Confirm new password',
+            'id': 'confirmPassword'
+        })
+    )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        new_password = cleaned_data.get('new_password')
+        confirm_password = cleaned_data.get('confirm_password')
+
+        if new_password and confirm_password:
+            if new_password != confirm_password:
+                self.add_error('confirm_password', 'Passwords do not match.')
+
+            # Check password requirements
+            if len(new_password) < 8:
+                self.add_error('new_password', 'Password must be at least 8 characters long.')
+            elif not any(c.isupper() for c in new_password):
+                self.add_error('new_password', 'Password must contain at least one uppercase letter.')
+            elif not any(c.islower() for c in new_password):
+                self.add_error('new_password', 'Password must contain at least one lowercase letter.')
+            elif not any(c.isdigit() for c in new_password):
+                self.add_error('new_password', 'Password must contain at least one number.')
+            elif '@' not in new_password:
+                self.add_error('new_password', 'Password must contain at least one special character (@).')
+
+        return cleaned_data

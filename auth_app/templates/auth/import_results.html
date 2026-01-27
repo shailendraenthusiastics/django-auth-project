@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Import Results</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background: #f5f5f5; }
+        .success { color: green; }
+        .error { color: red; }
+        .skipped { color: orange; }
+    </style>
+</head>
+<body>
+    <h1>Import Results</h1>
+    <p>Processed {{ processed_total }} of {{ csv_total }} CSV users.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Row</th>
+                <th>Username</th>
+                <th>Status</th>
+                <th>Errors</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for result in import_results %}
+                <tr>
+                    <td>{{ result.row_number }}</td>
+                    <td>{{ result.username }}</td>
+                    <td class="{{ result.status }}">{{ result.status|title }}</td>
+                    <td>
+                        {% if result.errors %}
+                            <ul>
+                                {% for err in result.errors %}
+                                    <li>{{ err }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            None
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4">No results.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
+</body>
+</html>
